@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-13 21:50",
  "items": [
+  {
+   "id": "herpick-horo2570",
+   "dept": "video",
+   "title": "Her Pick | รู้ดวง รู้ทันชีวิต รับปีใหม่ 2570 (EP.0–16)",
+   "date": "2026-12-13",
+   "status": "done",
+   "note": "17 คลิป ตั้งโพสต์ TikTok herpick.daily วันละ 2 คลิป 10:00/18:00 ช่วง 14–22 ธ.ค.",
+   "file": "clips/herpick/horo2570/ep00.mp4"
+  },
   {
    "id": "weekly-2026-12-07",
    "dept": "affiliate",
