@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-13 21:50",
+ "updated": "2026-12-21 19:55",
  "items": [
+  {
+   "id": "weekly-2026-12-21",
+   "dept": "affiliate",
+   "title": "รายงาน TikTok รายสัปดาห์ 14–20 ธ.ค. (Metricool 403 ไม่มีตัวเลข)",
+   "date": "2026-12-21",
+   "status": "review",
+   "note": "ดึงข้อมูลไม่ได้ Metricool 403 ไม่เดาตัวเลข แผนสัปดาห์หน้า เข็มขัด XINDA 2 คลิป + ปั๊ม DELTON",
+   "file": "docs/weekly-2026-12-21.md"
+  },
   {
    "id": "herpick-horo2570",
    "dept": "video",
