@@ -220,7 +220,7 @@ def nxt(d,t):
     d[:]=S['bg1']; stars(d,t); z=1.05+.02*t; B(d,S['g'],540,900,k=4,al=.45,add=1); B(d,S['moon'],540,800,k=1.); B(d,S['tree'],540,1400,ay=1,k=.86*z,al=1); B(d,S['h2'],540,1300,ay=0,k=1.3); B(d,S['b'],540,1410,ay=.955,k=.8*z,tint=(.2,.16,.16)); B(d,S['halo'],540,900,k=.4,r=t*.1,al=.5,add=1)
     d[:560]=(d[:560]*np.linspace(.35,1,560)[:,None,None]).astype(np.uint8); P(d,'next',540,150,t,.05); P(d,'man',540,290,t,.35); P(d,'fri',540,440,t,.6,1.3); leaves(d,t); motes(d,t,40,6,46)
 SH=[(0,title),(2,siege),(3,under),(4,face),(6,marapull),(7,sky),(8,devas),(9,alone),(10,weapons),(11,flowers),(12,point),(13,quote),(15,lambda d,t:face(d,t,True)),(16,touch),(17,quake),(18,tho),(20,hair),(21,ocean),(22,flood),(23,calm),(24,lambda d,t:calm(d,t,True)),(25,archs),(26,calmman),(27,friends),(28,rain),(30,teach),(31,good),(33,tak('')),(34,tak('sri')),(36,tak('mon')),(37,tak('kal')),(40,three),(41,tip1),(43,tip2),(45,tip3),(47,duel),(49,nxt)]
-ST=[0]+[at(i)-.06 for i,_ in SH[1:]]
+ST=[0]+[at(min(i,len(CS)-1))-.06 for i,_ in SH[1:]]
 FLASH={10,11,17,24,25}
 def capy(i): return 1590 if i>=33 and i<40 else 1560
 def frame(n):
