@@ -1,5 +1,5 @@
 import re,json,numpy as np
-src=open('../snd.py').read(); head=src[:src.index('# drone')]; head=re.sub(r'D=20\.6','D=92.9',head); exec(head)
+src=open('../snd.py').read(); head=src[:src.index('# drone')]; head=re.sub(r'D=20\.6','D=94.5',head); exec(head)
 from scipy.signal import butter,sosfilt
 import subprocess
 CS,CL,VE=json.load(open('cap.json')); c=[x+.12 for x in CS]; sc=[220*2**(k/7) for k in range(22)]
@@ -37,9 +37,7 @@ mel(c[28],c[31],[7,9,11,None,12,11,9,None],.36,.12); put(wet,gong(65,3),c[31],.7
 for k in range(3): put(wet,drum(80,.25),c[34]+.1+k*.2,.6)
 mel(c[35],c[41],[7,None,9,None,11,9,8,None],.4,.12)
 for i in(35,37,39): put(wet,drum(70,.35),c[i],.6); put(wet,ranat(sc[14]),c[i],.16)
-war(c[41],c[43],.6,.45); n=int((D-c[43])*sr); put(dry,noise(n,300,6000)*np.minimum(1,np.arange(n)/sr/.5),c[43],.13); put(wet,gong(65,4),c[43],.6)
-for q in(.15,2.05,3.95): put(dry,noise(int(2*sr),30,220)*np.exp(-np.arange(int(2*sr))/sr/.6),c[43]+q,1.3)
-war(c[44],c[44]+3,1.,.4)
+war(c[41],c[43],.6,.45); put(wet,gong(98,4),c[43],.6); put(wet,gong(131,4),c[44],.5); mel(c[43],93,[7,9,11,None,14,12,None,9],.42,.13); put(wet,gong(73,4),c[44]+2.6,.6)
 L=[]
 for s in(2,3):
     q=np.random.default_rng(s); n=int(2.4*sr); ir=q.normal(size=n)*np.exp(-np.arange(n)/sr/.6); ir=sosfilt(butter(2,4500,fs=sr,output='sos'),ir); ir/=np.sqrt((ir**2).sum()); m=N+n

@@ -3,7 +3,7 @@ import film2 as F2, film as F0, art, art2, art3, numpy as np, cv2, json, pickle,
 from film import B,rs,txt,ss,W,H,motes,fire,lean
 from film2 import S,Z,P,pop,stars,leaves,soldiers,shake,CS,CL,at
 from math import sin,cos,pi,exp
-END=F2.END=CS[-1]+3.55; GOLD={2,12,17,19,26,28,30,32,36,42,44}
+END=F2.END=94.5; GOLD={2,12,17,19,26,28,30,32,36,42,44}
 def build():
     Y={}; b=art3.standing(2.0); Y['sth']=np.ascontiguousarray(b[:3300]); Y['st']=rs(b,.42); Y['sts']=rs(b,.2); del b
     br=art3.brahma(1.2); Y['br']=br; Y['brs']=rs(br,.5); Y['l1']=art3.lotus(1.); Y['l5']=art3.lotus(.45); Y['l0']=art3.lotus(0.); Y['pad']=art3.pad(); Y['ck']=art3.chakra(); Y['ng']=art3.naga(); Y['clk']=art3.clock(); Y['pink']=art2.shirt((.98,.42,.64))
@@ -14,6 +14,10 @@ def build():
 Y=pickle.load(open('Y.pkl','rb')) if os.path.exists('Y.pkl') else None
 if Y is None: Y=build(); pickle.dump(Y,open('Y.pkl','wb'),4)
 Z.update(Y); F2.GOLDC=GOLD
+if os.path.exists('E.pkl'): X=pickle.load(open('E.pkl','rb'))
+else:
+    b=art3.standing(2.2,True); X=dict(gf=np.ascontiguousarray(b[:2400]),gz=rs(b,.38),sun=txt('วันอาทิตย์',206,stroke=12),caps={i:txt(CL[i].replace('|','\n'),72,fill='gold' if i==44 else (240,250,255),stroke=11) for i in(43,44)}); pickle.dump(X,open('E.pkl','wb'),4)
+Z.update({k:v for k,v in X.items() if k!='caps'}); [Z['caps'].__setitem__(i,v) for i,v in X['caps'].items()]
 AN=1720/1900
 def roots(d,x,y,k,t,seed=3):
     R=random.Random(seed)
@@ -169,7 +173,21 @@ def nxt(d,t):
     R=random.Random(6); ov=np.zeros_like(d)
     for i in range(190): x=R.random()*1400; v=R.uniform(1700,2600); y=(R.random()*2000+t*v)%2000-60; L=R.uniform(30,90); cv2.line(ov,(int(x-y*.2),int(y)),(int(x-(y+L)*.2),int(y+L)),(170,150,120),2,cv2.LINE_AA)
     cv2.add(d,ov,d); d[:600]=(d[:600]*np.linspace(.4,1,600)[:,None,None]).astype(np.uint8); P(d,'next',540,150,t,.05); P(d,'man',540,290,t,.35); P(d,'sat',540,440,t,.6,1.3)
-F2.SH=[(0,title),(2,chest),(3,victory),(4,banyan),(5,hands),(6,deep),(7,crowd),(8,silent),(9,heaven),(10,descend),(11,plead),(12,dust),(13,look),(14,pond),(15,under),(16,half),(17,bloom),(18,step),(19,wheelrise),(20,archs),(21,charm),(22,think),(23,late),(24,teach),(25,one),(27,tak('')),(28,tak('sri')),(30,tak('mon')),(31,tak('kal')),(34,F2.three),(35,tip1),(37,tip2),(39,tip3),(41,duel),(43,nxt)]
+def orbit(d,t,sp,cy,R1=560):
+    for i,n in enumerate(('moon','sunb')):
+        a=-pi/2+t*sp+i*pi; x,y=540+cos(a)*R1,cy+sin(a)*R1*.95
+        if n=='moon': B(d,S['gw'],x,y,k=1.0,al=.4,add=1); B(d,S['moon'],x,y,k=.24)
+        else: B(d,S['g'],x,y,k=2.2,al=.95,add=1); B(d,S['halo'],x,y,k=.2,r=t,add=1); cv2.circle(d,(int(x),int(y)),62,(120,225,255),-1,cv2.LINE_AA)
+def daynight(d,t,sp): w=.25+.75*(.5-.5*cos(t*sp)); d[:]=cv2.addWeighted(Z['dawn'],w,S['bg1'],1-w,0)
+def nx1(d,t):
+    daynight(d,t,2.6); orbit(d,t,2.6,1120); B(d,S['h1'],540,1090,ay=.1,k=1.2); B(d,S['g'],270,1010,k=2.4,al=.6,add=1); B(d,S['tree'],250,1345,ay=1,k=.44,r=sin(t)*.006); B(d,S['h2'],540,1270,ay=0,k=1.3); B(d,S['g'],800,960,k=2.2,al=.55,add=1); B(d,S['halo'],800,735,k=.27,r=t*.15,add=1); B(d,Z['gz'],800,1400,ay=AN,k=.47)
+    for q in range(9): B(d,S['sp'],700-q*42,800+sin(t*4+q)*7+q*9,k=.75,al=.55+.45*sin(t*7-q),add=1)
+    leaves(d,t); motes(d,t,40,6,46); d[:600]=(d[:600]*np.linspace(.4,1,600)[:,None,None]).astype(np.uint8); P(d,'next',540,150,t,.05); P(d,'man',540,290,t,.35); P(d,'sun',540,445,t,.6,1.05)
+def nx2(d,t):
+    daynight(d,t+1.2,3.4); B(d,S['g'],540,620,k=4,al=.5,add=1); orbit(d,t+.4,3.4,640,520); B(d,S['halo'],540,560,k=.98,r=t*.12,al=.85,add=1); z=.80+.055*t; B(d,Z['gf'],540,640,ay=(40+240)*2.2/2400,k=z); d[1250:]=(d[1250:]*np.linspace(1,.12,H-1250)[:,None,None]).astype(np.uint8)
+    for i in range(7): q,al=pop(t,.9+i*.17,.2); B(d,S['fl'][2],540+(i-3)*92,1385,k=.4*q,al=al,r=t*.5)
+    leaves(d,t,10); motes(d,t,46,8,50)
+F2.SH=[(0,title),(2,chest),(3,victory),(4,banyan),(5,hands),(6,deep),(7,crowd),(8,silent),(9,heaven),(10,descend),(11,plead),(12,dust),(13,look),(14,pond),(15,under),(16,half),(17,bloom),(18,step),(19,wheelrise),(20,archs),(21,charm),(22,think),(23,late),(24,teach),(25,one),(27,tak('')),(28,tak('sri')),(30,tak('mon')),(31,tak('kal')),(34,F2.three),(35,tip1),(37,tip2),(39,tip3),(41,duel),(43,nx1),(44,nx2)]
 F2.ST=[0]+[at(i)-.06 for i,_ in F2.SH[1:]]; F2.FLASH={9,17,19,20}; F2.capy=lambda i:1590 if 27<=i<34 else 1560; F2.N=int(END*30)
 if __name__=='__main__':
     print('N',F2.N); src=open('../film2.py').read(); exec(compile(src[src.index("if __name__=='__main__':"):],'main','exec'),{**vars(F2),'__name__':'__main__'})
